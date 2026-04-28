@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <title>Pentru tine ❤️</title>
+
+  <style>
+    /* RESET + BODY */
+    body {
+      margin: 0;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      background: #ffd6e7;
+      color: #99004d;
+      text-align: center;
+      padding-top: 100px;
+    }
+
+    /* PAGINI */
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    /* BUTOANE */
+    button {
+      padding: 12px 25px;
+      margin: 10px;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      background: #ff4da6;
+      color: #fff;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #e60073;
+    }
+
+    /* INIMIOARE */
+    .heart {
+      position: absolute;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-10vh);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- PAGINA 1 -->
+  <div class="page active" id="page1">
+    <h1>Apasă aici ❤️</h1>
+    <button onclick="nextPage(2)">Click</button>
+  </div>
+
+  <!-- PAGINA 2 -->
+  <div class="page" id="page2">
+    <h1>Am ceva să-ți spun...</h1>
+    <button onclick="nextPage(3)">Continuă</button>
+  </div>
+
+  <!-- PAGINA 3 -->
+  <div class="page" id="page3">
+    <h1>Pentru tine ❤️</h1>
+
+    <p>
+      Hello iubituleeee ❤️<br><br>
+
+      Sper să îți placă din tot sufletul creația mea :))<br><br>
+
+      Vreau să știi că te iubesc enorm de mult și abia aștept
+      să vină ziua aia în care o să ne vedem pt ca esti foarte important pentru mine ❤️<br><br>
+      stiu ca e super simplu dar sper că ți-am pus un mic zâmbet pe buze cu acest „cadou”<br><br>
+      Și nu uita ca te iubiiiiii ❤️
+    </p>
+  </div>
+
+  <script>
+    // Schimbă pagina
+    function nextPage(pageNumber) {
+      document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+      });
+
+      document
+        .getElementById("page" + pageNumber)
+        .classList.add("active");
+    }
+
+    // Creează inimioare animate
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+
+      heart.innerHTML = "💗";
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+      heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 5000);
+    }
+
+    // Generează inimioare constant
+    setInterval(createHeart, 200);
+  </script>
+
+</body>
+</html>
